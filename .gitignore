@@ -29,14 +29,11 @@ desktop.ini
 
 # IDE
 .idea/
-.vscode/
 *.swp
 *.swo
 *~
 
 # Environment
-.env
-.env.local
 *.json
 *.pdf
 *.mp4
@@ -45,3 +42,5 @@ desktop.ini
 
 # Documentation static files that must remain tracked
 !docs/public/robots.txt
+config.bat
+node_modules
