@@ -13,54 +13,53 @@
 <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
 <a href="https://github.com/muhammad-fiaz/downloader.zig/actions/workflows/release.yml"><img src="https://github.com/muhammad-fiaz/downloader.zig/actions/workflows/release.yml/badge.svg" alt="Release"></a>
 <a href="https://github.com/muhammad-fiaz/downloader.zig/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/downloader.zig?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-💖-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://github.com/muhammad-fiaz/downloader.zig/releases"><img src="https://img.shields.io/github/downloads/muhammad-fiaz/downloader.zig/total?label=Downloads&logo=github" alt="Downloads"></a>
 <a href="https://hits.sh/muhammad-fiaz/downloader.zig/"><img src="https://hits.sh/muhammad-fiaz/downloader.zig.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
 
 <p><em>A fast, production-ready HTTP/HTTPS download library for Zig.</em></p>
 
-<b>📚 <a href="https://muhammad-fiaz.github.io/downloader.zig/">Documentation</a> |
+<b> <a href="https://muhammad-fiaz.github.io/downloader.zig/">Documentation</a> |
 <a href="https://muhammad-fiaz.github.io/downloader.zig/api/client">API Reference</a> |
 <a href="https://muhammad-fiaz.github.io/downloader.zig/guide/getting-started">Quick Start</a> |
 <a href="CONTRIBUTING.md">Contributing</a></b>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 </div>
 
 ---
 > [!NOTE]
 > `downloader.zig` has been replaced by [`httpx.zig`](https://github.com/muhammad-fiaz/httpx.zig). Please use `httpx.zig` for file downloads and HTTP networking in Zig.
-> 
+>
 A production-grade, high-performance HTTP/HTTPS download library for Zig, designed with a clean, intuitive, and developer-friendly API.
 
-**⭐️ If you love `downloader.zig`, make sure to give it a star! ⭐️**
+** If you love `downloader.zig`, make sure to give it a star! **
 
 ---
 
 <details>
-<summary><strong>✨ Features of Downloader.zig</strong> (click to expand)</summary>
+<summary><strong> Features of Downloader.zig</strong> (click to expand)</summary>
 
 | Feature                    | Description                                                 |
 | -------------------------- | ----------------------------------------------------------- |
-| 🌐 **HTTP/HTTPS Support**  | Full protocol support via `std.http.Client`                 |
-| 🔄 **Automatic Retries**   | Configurable retry logic with exponential backoff           |
-| ⏸️ **Resume Capability**   | Continue interrupted downloads using Range headers          |
-| 📊 **Progress Tracking**   | Real-time callbacks with speed and ETA calculations         |
-| 📁 **Smart File Handling** | Multiple strategies for existing files (`FileExistsAction`) |
-| 🔒 **Thread Safety**       | One client per thread pattern for concurrent downloads      |
-| 📦 **Zero Dependencies**   | Built entirely on the Zig standard library                  |
-| 🖥️ **Cross-Platform**      | Windows, Linux, macOS (32-bit and 64-bit)                   |
-| ⚡ **High Performance**    | Streaming downloads with configurable buffer sizes          |
-| 🎯 **Simple API**          | Clean, intuitive interface for common download tasks        |
-| 🔧 **Configurable**        | Extensive configuration options for all use cases           |
-| 📈 **Update Checker**      | Automatically check for new versions                        |
+| **HTTP/HTTPS Support** | Full protocol support via `std.http.Client` |
+| **Automatic Retries** | Configurable retry logic with exponential backoff |
+| **Resume Capability** | Continue interrupted downloads using Range headers |
+| **Progress Tracking** | Real-time callbacks with speed and ETA calculations |
+| **Smart File Handling** | Multiple strategies for existing files (`FileExistsAction`) |
+| **Thread Safety** | One client per thread pattern for concurrent downloads |
+| **Zero Dependencies** | Built entirely on the Zig standard library |
+| **Cross-Platform** | Windows, Linux, macOS (32-bit and 64-bit) |
+| **High Performance** | Streaming downloads with configurable buffer sizes |
+| **Simple API** | Clean, intuitive interface for common download tasks |
+| **Configurable** | Extensive configuration options for all use cases |
+| **Update Checker** | Automatically check for new versions |
 
 </details>
 
 ---
 
 <details>
-<summary><strong>📌 Prerequisites & Supported Platforms</strong> (click to expand)</summary>
+<summary><strong> Prerequisites & Supported Platforms</strong> (click to expand)</summary>
 
 <br>
 
@@ -83,9 +82,9 @@ Downloader.zig supports a wide range of platforms and architectures:
 
 | Platform    | Architectures                   | Status          |
 | ----------- | ------------------------------- | --------------- |
-| **Windows** | x86_64, x86                     | ✅ Full support |
-| **Linux**   | x86_64, x86, aarch64            | ✅ Full support |
-| **macOS**   | x86_64, aarch64 (Apple Silicon) | ✅ Full support |
+| **Windows** | x86_64, x86 | Full support |
+| **Linux** | x86_64, x86, aarch64 | Full support |
+| **macOS** | x86_64, aarch64 (Apple Silicon) | Full support |
 
 </details>
 
@@ -109,10 +108,10 @@ Add to your `build.zig.zon`:
 
 ```zig
 .dependencies = .{
-    .downloader = .{
-        .url = "https://github.com/muhammad-fiaz/downloader.zig/archive/refs/tags/0.0.1.tar.gz",
-        .hash = "...", // Run zig fetch to get the correct hash
-    },
+ .downloader = .{
+ .url = "https://github.com/muhammad-fiaz/downloader.zig/archive/refs/tags/0.0.1.tar.gz",
+ .hash = "...", // Run zig fetch to get the correct hash
+ },
 },
 ```
 
@@ -120,8 +119,8 @@ Then in your `build.zig`:
 
 ```zig
 const downloader = b.dependency("downloader", .{
-    .target = target,
-    .optimize = optimize,
+ .target = target,
+ .optimize = optimize,
 });
 exe.root_module.addImport("downloader", downloader.module("downloader"));
 ```
@@ -135,18 +134,18 @@ const std = @import("std");
 const downloader = @import("downloader");
 
 pub fn main() !void {
-    var gpa = std.heap.GeneralPurposeAllocator(.{}){};
-    defer _ = gpa.deinit();
-    const allocator = gpa.allocator();
+ var gpa = std.heap.GeneralPurposeAllocator(.{}){};
+ defer _ = gpa.deinit();
+ const allocator = gpa.allocator();
 
-    // Simple download
-    const bytes = try downloader.download(
-        allocator,
-        "https://example.com/file.pdf",
-        "file.pdf"
-    );
+ // Simple download
+ const bytes = try downloader.download(
+ allocator,
+ "https://example.com/file.pdf",
+ "file.pdf"
+ );
 
-    std.debug.print("Downloaded {d} bytes\n", .{bytes});
+ std.debug.print("Downloaded {d} bytes\n", .{bytes});
 }
 ```
 
@@ -161,27 +160,27 @@ const std = @import("std");
 const downloader = @import("downloader");
 
 pub fn main() !void {
-    var gpa = std.heap.GeneralPurposeAllocator(.{}){};
-    defer _ = gpa.deinit();
-    const allocator = gpa.allocator();
+ var gpa = std.heap.GeneralPurposeAllocator(.{}){};
+ defer _ = gpa.deinit();
+ const allocator = gpa.allocator();
 
-    var client = try downloader.Client.init(allocator, .{});
-    defer client.deinit();
+ var client = try downloader.Client.init(allocator, .{});
+ defer client.deinit();
 
-    const bytes = try client.download(
-        "https://example.com/file.pdf",
-        "file.pdf",
-        progressCallback,
-    );
+ const bytes = try client.download(
+ "https://example.com/file.pdf",
+ "file.pdf",
+ progressCallback,
+ );
 
-    std.debug.print("\nDownloaded {d} bytes\n", .{bytes});
+ std.debug.print("\nDownloaded {d} bytes\n", .{bytes});
 }
 
 fn progressCallback(p: downloader.Progress) bool {
-    if (p.percentage()) |pct| {
-        std.debug.print("\rProgress: {d:.1}%", .{pct});
-    }
-    return true; // Continue downloading
+ if (p.percentage()) |pct| {
+ std.debug.print("\rProgress: {d:.1}%", .{pct});
+ }
+ return true; // Continue downloading
 }
 ```
 
@@ -216,35 +215,35 @@ const std = @import("std");
 const downloader = @import("downloader");
 
 const tasks = [_]struct { url: []const u8, output: []const u8 }{
-    .{ .url = "https://example.com/file1.pdf", .output = "file1.pdf" },
-    .{ .url = "https://example.com/file2.pdf", .output = "file2.pdf" },
-    .{ .url = "https://example.com/file3.pdf", .output = "file3.pdf" },
+ .{ .url = "https://example.com/file1.pdf", .output = "file1.pdf" },
+ .{ .url = "https://example.com/file2.pdf", .output = "file2.pdf" },
+ .{ .url = "https://example.com/file3.pdf", .output = "file3.pdf" },
 };
 
 pub fn main() !void {
-    var gpa = std.heap.GeneralPurposeAllocator(.{}){};
-    defer _ = gpa.deinit();
-    const allocator = gpa.allocator();
+ var gpa = std.heap.GeneralPurposeAllocator(.{}){};
+ defer _ = gpa.deinit();
+ const allocator = gpa.allocator();
 
-    var threads: [tasks.len]std.Thread = undefined;
+ var threads: [tasks.len]std.Thread = undefined;
 
-    // Spawn download threads
-    for (tasks, 0..) |task, i| {
-        threads[i] = try std.Thread.spawn(.{}, downloadTask, .{
-            allocator, task.url, task.output,
-        });
-    }
+ // Spawn download threads
+ for (tasks, 0..) |task, i| {
+ threads[i] = try std.Thread.spawn(.{}, downloadTask, .{
+ allocator, task.url, task.output,
+ });
+ }
 
-    // Wait for all downloads
-    for (&threads) |*t| {
-        t.join();
-    }
+ // Wait for all downloads
+ for (&threads) |*t| {
+ t.join();
+ }
 }
 
 fn downloadTask(allocator: std.mem.Allocator, url: []const u8, output: []const u8) void {
-    var client = downloader.Client.init(allocator, .{}) catch return;
-    defer client.deinit();
-    _ = client.download(url, output, null) catch {};
+ var client = downloader.Client.init(allocator, .{}) catch return;
+ defer client.deinit();
+ _ = client.download(url, output, null) catch {};
 }
 ```
 
@@ -285,24 +284,24 @@ The `Progress` struct provides comprehensive download statistics:
 
 ```zig
 fn progressCallback(p: downloader.Progress) bool {
-    // Percentage (0.0 to 100.0)
-    if (p.percentage()) |pct| {
-        std.debug.print("Progress: {d:.1}%\n", .{pct});
-    }
+ // Percentage (0.0 to 100.0)
+ if (p.percentage()) |pct| {
+ std.debug.print("Progress: {d:.1}%\n", .{pct});
+ }
 
-    // Speed in bytes per second
-    std.debug.print("Speed: {d} B/s\n", .{p.bytes_per_second});
+ // Speed in bytes per second
+ std.debug.print("Speed: {d} B/s\n", .{p.bytes_per_second});
 
-    // ETA in seconds
-    if (p.eta_seconds) |eta| {
-        std.debug.print("ETA: {d} seconds\n", .{eta});
-    }
+ // ETA in seconds
+ if (p.eta_seconds) |eta| {
+ std.debug.print("ETA: {d} seconds\n", .{eta});
+ }
 
-    // Total downloaded
-    std.debug.print("Downloaded: {d} bytes\n", .{p.totalDownloaded()});
+ // Total downloaded
+ std.debug.print("Downloaded: {d} bytes\n", .{p.totalDownloaded()});
 
-    // Return false to cancel download
-    return true;
+ // Return false to cancel download
+ return true;
 }
 ```
 
@@ -366,9 +365,9 @@ Full documentation is available at: **https://muhammad-fiaz.github.io/downloader
 
 | Platform | 32-bit | 64-bit |
 | -------- | ------ | ------ |
-| Windows  | ✅     | ✅     |
-| Linux    | ✅     | ✅     |
-| macOS    | ✅     | ✅     |
+| Windows | | |
+| Linux | | |
+| macOS | | |
 
 ---
 
@@ -398,3 +397,7 @@ MIT License - see [LICENSE](LICENSE) for details.
 - **Releases**: https://github.com/muhammad-fiaz/downloader.zig/releases
 
 ---
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).

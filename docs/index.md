@@ -98,13 +98,3 @@ pub fn main() !void {
 | **macOS**        | x86_64 (Intel), aarch64 (Apple Silicon) | ✅ Full support |
 | **FreeBSD**      | x86_64                                  | ✅ Full support |
 | **Freestanding** | Various                                 | ⚠️ Build only   |
-
-## Sponsors
-
-If you find this library useful, please consider [sponsoring](https://github.com/sponsors/muhammad-fiaz)!
-
-<div style="text-align: center; margin-top: 2rem;">
-  <a href="https://github.com/sponsors/muhammad-fiaz" style="display: inline-block; padding: 0.75rem 1.5rem; background: linear-gradient(135deg, #ea4aaa, #f78166); color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">
-    💖 Become a Sponsor
-  </a>
-</div>
